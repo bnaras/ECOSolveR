@@ -1,49 +1,60 @@
 # Reverse Dependency Check Results
 
-**Date:** 2026-02-16
-**Branch:** fix/audit-findings (commit 30732d7)
-**R version:** 4.5.2 (2025-10-31)
-**Platform:** aarch64-apple-darwin20 (macOS Tahoe 26.3)
+**Date:** 2026-11-29
+**Branch:** ecos-2.0.10 (commit 7899919), ECOSolveR 0.7.0
+**Baseline:** ECOSolveR 0.6.2 (CRAN)
+**R version:** 4.6.2 (2026-10-29)
+**Platform:** aarch64-apple-darwin23 (macOS Golden Gate 27.2.1)
 
 ## Summary
 
-8 reverse dependencies checked. 0 failures attributable to ECOSolveR changes.
+14 reverse dependencies checked (9 Imports, 4 Suggests, 1 Enhances).
+All 14 are `Status: OK` with ECOSolveR 0.7.0, as they are with 0.6.2.
+0 new problems.
+
+## Method
+
+The CRAN source of each package was checked twice with
+`R CMD check --no-manual`: once with ECOSolveR 0.6.2 and once with
+0.7.0 first on the library path. Each run recorded which ECOSolveR it
+loaded.
 
 ## Results
 
-| Package | Version | Status | Notes |
-|---------|---------|--------|-------|
-| CVXR | 1.0-15 | 3 ERRORs | OSQP solver S7 `$` vs `@` incompatibility (confirmed: `solver="ECOS"` works fine) |
-| EmpiricalDynamics | 0.1.2 | OK | |
-| highOrderPortfolios | 0.1.1 | OK | |
-| MOSAlloc | 1.2.5 | OK | |
-| optiSel | 2.0.9 | 1 WARNING | `rgl.init` headless display warning |
-| ROI.plugin.ecos | 1.0-2 | OK | |
-| scpi | 3.0.1 | OK | |
-| WpProj | 0.2.3 | 1 ERROR | Missing `bigmemory.sri` package |
+| Package | Version | Uses ECOSolveR in | 0.6.2 | 0.7.0 | Tests with 0.7.0 |
+|---------|---------|-------------------|-------|-------|------------------|
+| BsplineQuantReg | 0.2.6 | Imports | OK | OK | |
+| BsplineQuantRegGui | 0.2.3 | Imports | OK | OK | FAIL 0, PASS 2 |
+| CVXR | 1.9.3 | Enhances | OK | OK | FAIL 0, PASS 1462 |
+| EmpiricalDynamics | 0.1.9 | Suggests | OK | OK | FAIL 0, PASS 296 |
+| highOrderPortfolios | 0.1.1 | Imports | OK | OK | FAIL 0, PASS 10 |
+| HonestDiD | 0.2.8 | Imports | OK | OK | |
+| MOSAlloc | 1.2.6 | Imports | OK | OK | FAIL 0, PASS 88 |
+| rdborrow | 0.0.5.1 | Imports | OK | OK | FAIL 0, PASS 662 |
+| ROI.plugin.ecos | 1.0-2 | Imports | OK | OK | |
+| SCMs | 0.1.1 | Imports | OK | OK | FAIL 0, PASS 399 |
+| scpi | 4.0.1 | Imports | OK | OK | FAIL 0, PASS 143 |
+| spBPS | 2.0-1 | Suggests | OK | OK | |
+| VIM | 7.3.1 | Suggests | OK | OK | |
+| WpProj | 0.3.1 | Suggests | OK | OK | FAIL 0, PASS 886 |
+
+The test counts are the same with 0.6.2 for every package. An empty
+cell means the package reports no testthat summary.
 
 ## Details
 
-### CVXR 1.0-15 (3 ERRORs -- not ECOSolveR-related)
+### SCMs 0.1.1
 
-The errors all stem from S7 0.2.1 breaking `solver$Solve` property access
-in CVXR's OSQP solver class. When ECOS is used explicitly
-(`solve(prob, solver="ECOS")`), CVXR works correctly. The default solver
-selection picks OSQP for certain problem types, triggering the S7 error.
-ECOSolveR is not mentioned anywhere in the error log.
-
-### optiSel 2.0.9 (1 WARNING -- not ECOSolveR-related)
-
-Warning from `rgl.init` failing on headless display. All tests and
-examples pass.
-
-### WpProj 0.2.3 (1 ERROR -- not ECOSolveR-related)
-
-Missing `bigmemory.sri` package dependency. Tests pass; only one
-example fails.
+When four checks ran at once, the check with 0.7.0 had two test
+errors, both `serverSocket(port = 11842)`: "creation of server socket
+failed", inside SCMs's own fork-cluster tests
+(`test-spec-curve.R:505`, `:538`). That is a port clash between
+concurrent checks. Checked alone with 0.7.0, SCMs is `Status: OK`,
+FAIL 0, PASS 399.
 
 ## Conclusion
 
-The lifecycle API additions (`ECOS_setup`, `ECOS_solve`, `ECOS_update`,
-`ECOS_cleanup`) are fully backward-compatible. All packages that directly
-exercise ECOSolveR (especially ROI.plugin.ecos) pass without issues.
+ECOSolveR 0.7.0 bundles ECOS 2.0.10 in place of 2.0.7. The change a
+user can see is in branch and bound: small mixed-integer problems that
+ran to the iteration limit and returned exit flag 10 or 11 now return
+0 or 1. No reverse dependency's check or test count changes.
