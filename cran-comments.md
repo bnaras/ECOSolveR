@@ -28,11 +28,11 @@ Two points on the bundled code:
   configuration)
 * Ubuntu 24.04 (aarch64, where plain `char` is unsigned), R 4.6.1,
   gcc 13.3.0
-* win-builder, R-devel: TO BE RUN BEFORE SUBMISSION
+* win-builder (Windows, x86_64), R-devel
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes on macOS and on Alpine.
+0 errors | 0 warnings | 0 notes on macOS, on Alpine and on win-builder.
 
 On the Fedora sanitizer build there is one WARNING, "Compilation used
 the following non-portable flag(s): '-Wno-alloc-size-larger-than'
