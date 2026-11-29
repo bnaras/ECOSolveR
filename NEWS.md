@@ -11,6 +11,12 @@
   the Python interface uses: branch on the most infeasible variable,
   take the node with the best bound next.
 
+* `Authors@R` and the new `inst/COPYRIGHTS` name the authors and
+  copyright holders of the bundled ECOS, AMD and LDL code.
+
+* The source package no longer carries ECOS's own C test suite, which
+  was never compiled.
+
 # ECOSolveR 0.6.2
 
 * Fix wrong mixed-integer solutions from `ECOS_csolve()` with boolean

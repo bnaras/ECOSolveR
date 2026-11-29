@@ -16,6 +16,9 @@
 ^src/ecos/README\.md
 ^src/ecos/README\.pdf
 ^src/ecos/vstudio/*
+^src/ecos/test$
+^src/ecos/CMakeLists\.txt$
+^cran-comments\.md$
 ^src/ecos.ts$
 ^\.github$
 ^\.claude$
