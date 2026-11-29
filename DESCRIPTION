@@ -11,8 +11,27 @@ Authors@R: c(person("Anqi", "Fu", role = c("aut"),
 	     person("Florian", "Schwendinger", role = c("ctb"),
 	             email = "FlorianSchwendinger@gmx.at"),
 	     person("Martin", "Maechler", role = "ctb",
-	             email = "maechler@stat.math.ethz.ch")
+	             email = "maechler@stat.math.ethz.ch"),
+	     person("Alexander", "Domahidi", role = c("ctb", "cph"),
+	            comment = "ECOS, bundled in src/ecos"),
+	     person("Han", "Wang", role = c("ctb", "cph"),
+	            comment = "ECOS branch and bound module"),
+	     person("Pascal", "Luescher", role = "ctb",
+	            comment = "branching rules of the ECOS branch and bound module"),
+	     person("Santiago", "Akle", role = c("ctb", "cph"),
+	            comment = "ECOS exponential cone module"),
+	     person("Eric", "Chu", role = c("ctb", "cph"),
+	            comment = "ECOS equilibration module"),
+	     person("Michael", "Grant", role = c("ctb", "cph"),
+	            comment = "ECOS signal handling"),
+	     person("Timothy A.", "Davis", role = c("ctb", "cph"),
+	            comment = "AMD, LDL and SuiteSparse_config, bundled in src/ecos/external"),
+	     person("Patrick R.", "Amestoy", role = c("ctb", "cph"),
+	            comment = "AMD, bundled in src/ecos/external"),
+	     person("Iain S.", "Duff", role = c("ctb", "cph"),
+	            comment = "AMD, bundled in src/ecos/external")
 	   )
+Copyright: file inst/COPYRIGHTS
 SystemRequirements: GNU make
 URL: https://bnaras.github.io/ECOSolveR/
 BugReports: https://github.com/bnaras/ECOSolveR/issues
@@ -34,4 +53,4 @@ Description: R interface to the Embedded COnic Solver (ECOS), an efficient
 	     similar calling conventions.
 License: GPL(>=3)
 Encoding: UTF-8
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

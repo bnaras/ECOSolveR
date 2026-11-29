@@ -33,6 +33,15 @@ Other contributors:
 \itemize{
   \item Florian Schwendinger \email{FlorianSchwendinger@gmx.at} [contributor]
   \item Martin Maechler \email{maechler@stat.math.ethz.ch} [contributor]
+  \item Alexander Domahidi (ECOS, bundled in src/ecos) [contributor, copyright holder]
+  \item Han Wang (ECOS branch and bound module) [contributor, copyright holder]
+  \item Pascal Luescher (branching rules of the ECOS branch and bound module) [contributor]
+  \item Santiago Akle (ECOS exponential cone module) [contributor, copyright holder]
+  \item Eric Chu (ECOS equilibration module) [contributor, copyright holder]
+  \item Michael Grant (ECOS signal handling) [contributor, copyright holder]
+  \item Timothy A. Davis (AMD, LDL and SuiteSparse_config, bundled in src/ecos/external) [contributor, copyright holder]
+  \item Patrick R. Amestoy (AMD, bundled in src/ecos/external) [contributor, copyright holder]
+  \item Iain S. Duff (AMD, bundled in src/ecos/external) [contributor, copyright holder]
 }
 
 }

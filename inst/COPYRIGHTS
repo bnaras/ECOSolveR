@@ -1,0 +1,82 @@
+ECOSolveR bundles the ECOS solver and the libraries ECOS itself bundles.
+This file lists the copyright holders of that code, the files each
+statement covers (paths are relative to the package source), and the
+license. The copyright and license headers of the bundled files are
+unmodified.
+
+The R interface (R/, src/ecosolve.c, src/ecosolver_init.c) is by the
+package authors and is licensed GPL (>= 3).
+
+----------------------------------------------------------------------
+ECOS 2.0.10 (src/ecos), https://github.com/embotech/ecos
+License: GPL-3; the text is in src/ecos/COPYING.
+
+  Copyright (C) 2012-2015 A. Domahidi [domahidi@embotech.com],
+  Automatic Control Lab, ETH Zurich & embotech GmbH, Zurich, Switzerland.
+
+    src/ecos/src/*.c and src/ecos/include/*.h, except as listed below.
+    One file, src/ecos/src/runecos_exp.c (a demo program, not compiled
+    into the package), carries the earlier form "Copyright (C) 2012-14
+    Alexander Domahidi [domahidi@control.ee.ethz.ch], Automatic Control
+    Laboratory, ETH Zurich."
+
+  Modules of ECOS with their own statement, under the ECOS license:
+
+  The branch and bound module is (c) Han Wang, Stanford University,
+  [hanwang2@stanford.edu]. Extended with improved branching rules by
+  Pascal Lüscher, student of FHNW [luescherpascal@gmail.com].
+
+    src/ecos/ecos_bb/ecos_bb.c, src/ecos/ecos_bb/ecos_bb_preproc.c,
+    src/ecos/include/ecos_bb.h
+
+  The exponential cone module is (c) Santiago Akle, Stanford University,
+  [akle@stanford.edu].
+
+    src/ecos/src/expcone.c, src/ecos/include/expcone.h,
+    src/ecos/src/wright_omega.c, src/ecos/include/wright_omega.h
+    (wright_omega.c: "Santiago Akle, ICME Stanford University 2014";
+    it loosely follows Algorithm 917 of P. W. Lawrence, R. M. Corless
+    and D. J. Jeffrey, ACM TOMS 38(3), 2012, which is cited, not copied.)
+
+  Equilibration module (c) Eric Chu, March 2014.
+
+    src/ecos/src/equil.c, src/ecos/include/equil.h
+
+  The signal handling module is (c) Michael Grant, [mcg@cvxr.com],
+  contributed by Github PR #82.
+
+    src/ecos/src/ctrlc.c, src/ecos/include/ctrlc.h
+
+  The changes made to ECOS for R are by the package authors, under the
+  ECOS license; they are the commits on top of ECOS 2.0.10 in
+  https://github.com/bnaras/ecos.
+
+----------------------------------------------------------------------
+AMD (src/ecos/external/amd), https://www.suitesparse.com
+License: LGPL (>= 2.1); the statement is in
+src/ecos/external/amd/README.txt.
+
+  AMD, Copyright (c) 2009-2012 by Timothy A. Davis
+  (http://www.suitesparse.com), Patrick R. Amestoy, and Iain S. Duff.
+  All Rights Reserved.
+
+    src/ecos/external/amd/include/*.h, src/ecos/external/amd/src/*.c
+
+----------------------------------------------------------------------
+LDL (src/ecos/external/ldl), https://www.suitesparse.com
+License: LGPL (>= 2.1); the statement is in
+src/ecos/external/ldl/README.txt.
+
+  LDL Copyright (c) 2005-2012 by Timothy A. Davis.
+
+    src/ecos/external/ldl/include/ldl.h, src/ecos/external/ldl/src/ldl.c
+    (stripped down and extended with dynamic regularization by
+    Alexander Domahidi, as noted in those files)
+
+----------------------------------------------------------------------
+SuiteSparse_config (src/ecos/external/SuiteSparse_config)
+
+  Copyright (c) 2012, Timothy A. Davis. No licensing restrictions apply
+  to this file or to the SuiteSparse_config directory.
+
+    src/ecos/external/SuiteSparse_config/SuiteSparse_config.h
