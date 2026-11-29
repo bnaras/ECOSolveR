@@ -26,6 +26,16 @@ void setup_ECOS_BB_params (settings_bb *settings, SEXP ecosControl) {
   settings->integer_tol = (pfloat) (REAL(getListElement(ecosControl, "MI_INT_TOL"))[0]);
   settings->maxit = (idxint) (INTEGER(getListElement(ecosControl, "MI_MAX_ITERS"))[0]);
   settings->verbose = (idxint) (INTEGER(getListElement(ecosControl, "VERBOSE"))[0]);
+  /* ECOS 2.0.10 added three branch-and-bound settings. They are set to the
+   * values the Python interface (python-ecos, which CVXPY uses) runs with:
+   * it zeroes the struct and sets only the five fields above. That is the
+   * branch and bound of ECOS 2.0.7: branch on the most infeasible variable,
+   * take the node with the best lower bound next. ECOS's own defaults
+   * (get_default_ECOS_BB_settings: reliability branching, dive on the lower
+   * node) differ, and draw random numbers. */
+  settings->branching_strategy = BRANCHING_STRATEGY_MOST_INFEASIBLE;
+  settings->reliable_eta = 0;
+  settings->node_selection_method = BREADTH_FIRST;
 }
 
 /** Set up ECOS parameters */

@@ -155,6 +155,38 @@ test_that("test4 returns the right answer", {
     expect_equal(c(0.0, 0.0, 1.0, 1.0, 1.0, 0.0), retval$x)
 })
 
+## maximize x subject to 0 <= x <= 3.5, x integer. ECOS 2.0.7 counted an
+## infeasible node as a solved one, so it kept branching until MI_MAX_ITERS
+## and returned exit flag 10 with the right answer (fixed in ECOS 2.0.8).
+test_that("an infeasible node ends its branch", {
+    G <- Matrix::sparseMatrix(i = c(1, 2), j = c(1, 1), x = c(1, -1))
+    retval <- ECOS_csolve(c = -1, G = G, h = c(3.5, 0),
+                          dims = list(l = 2L, q = NULL, e = 0L),
+                          int_vars = 1L)
+    expect_equal(retval$x, 3)
+    expect_equal(retval$retcodes[["exitFlag"]], 0L)
+    expect_lt(retval$retcodes[["mi_iter"]], 10L)
+})
+
+## The branching settings added in ECOS 2.0.10 are fixed at the values the
+## Python interface runs with (most infeasible variable, best bound first).
+## ECOS's own defaults shuffle the candidate variables with random numbers.
+test_that("branch and bound draws no random numbers", {
+    G <- local({
+        Gpr <- c(2.0,5,-5,-6,3,1,3,-1,-4,-4,-3,2,-1,2,-2,2,-1,1)
+        Gjc <- as.integer(c(0,3,6,9,12,15,18))
+        Gir <- as.integer(c(0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2))
+        Matrix::sparseMatrix(x=Gpr, i=Gir, p=Gjc, index1=FALSE)
+    })
+    set.seed(1)
+    before <- .Random.seed
+    retval <- ECOS_csolve(c = c(3.0, 5, 6, 9, 10, 10), G = G, h = c(-2.0, 2, -3),
+                          dims = list(l=3L, q=NULL, e=0L),
+                          bool_vars = 1:6)
+    expect_gt(retval$retcodes[["mi_iter"]], 0L)
+    expect_true(identical(.Random.seed, before))
+})
+
 
 ##
 ## Ignore tests 6 and 7 since 6 is supposed to fail and it is not
