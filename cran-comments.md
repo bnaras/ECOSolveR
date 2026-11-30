@@ -1,53 +1,50 @@
-## ECOSolveR 0.7.0
+## ECOSolveR 0.7.1
 
-This release updates the bundled ECOS solver from 2.0.7 to 2.0.10, the
-version the Python interface to ECOS ships. The change a user can see is
-in branch and bound: ECOS 2.0.7 took an infeasible node for a solved one
-and ran small mixed-integer problems to the iteration limit.
+This release fixes the installation failure of 0.7.0 on
+r-devel-linux-x86_64-fedora-clang ("ar: libamd.a: file format not
+recognized"), which Prof. Ripley traced to parallel make.
 
-Two points on the bundled code:
+The cause is in the makefile of the bundled ECOS: its rule for the AMD
+objects has two targets, so under parallel make the recipe that builds
+`external/amd/libamd.a` and unpacks it ran twice at the same time. That
+makefile now has `.NOTPARALLEL:`, so the rule runs once; the sub-makes
+in `external/` still compile in parallel. The rule is the same in 0.6.2
+and earlier.
 
-* ECOS 2.0.10 calls the C library's `rand()` in its branch and bound.
-  Those calls now use R's random number generator (`R_unif_index()`
-  between `GetRNGstate()` and `PutRNGstate()`).
-
-* `Authors@R` now names, with `ctb` and `cph` roles, the authors and
-  copyright holders of the bundled ECOS, AMD and LDL code, and the new
-  `inst/COPYRIGHTS` lists each copyright statement, the files it covers
-  and its license. The list comes from an audit of the built tarball.
-  The copyright and license headers of the bundled files are unmodified.
-  ECOS's own C test suite, which the package never compiled, is no
-  longer in the tarball.
+Nothing else changes: the C and R sources are those of 0.7.0.
 
 ## Test environments
 
-* macOS 27.2.1 (aarch64), R 4.6.2, `R CMD check --as-cran`
-* Alpine Linux 3.24 (x86_64, musl), R-devel r91005, gcc 15.2.0
+Each installation below was run under parallel make, and each install
+log shows the AMD library built once.
+
+* macOS 27.2.1 (aarch64), R 4.6.2, `R CMD check --as-cran`,
+  `MAKEFLAGS=-j16`
+* Alpine Linux 3.24 (x86_64, musl), R-devel r91005, gcc 15.2.0,
+  GNU make 4.4.1, `MAKEFLAGS=-j48`
 * Fedora 44 (x86_64), R-devel r91005 built with gcc 16.2.1 and
   `-fsanitize=address,undefined,bounds-strict` (CRAN's gcc-ASAN/UBSAN
-  configuration)
-* Ubuntu 24.04 (aarch64, where plain `char` is unsigned), R 4.6.1,
-  gcc 13.3.0
-* win-builder (Windows, x86_64), R-devel
+  configuration), GNU make 4.4.1, `MAKEFLAGS=-j48`
+
+The win-builder (R-devel) and Ubuntu aarch64 checks reported for 0.7.0
+were not repeated for this change to the makefile.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes on macOS, on Alpine and on win-builder.
+0 errors | 0 warnings | 1 note on macOS and on Alpine. The NOTE is
+"Days since last update: 1".
 
-On the Fedora sanitizer build there is one WARNING, "Compilation used
-the following non-portable flag(s): '-Wno-alloc-size-larger-than'
-'-Wno-stringop-truncation'". Those flags are in that R build's own
-`CFLAGS` (they are CRAN's), not in the package. The address and
-undefined-behavior sanitizers report nothing in the installation, the
-examples or the tests.
-
-On the Ubuntu aarch64 image there is one NOTE about '-Wdate-time',
-'-Werror=format-security' and '-Wformat', which are in that R build's
-`CFLAGS`.
+On the Fedora sanitizer build there is the same NOTE and one WARNING,
+"Compilation used the following non-portable flag(s):
+'-Wno-alloc-size-larger-than' '-Wno-stringop-truncation'". Those flags
+are in that R build's own `CFLAGS` (they are CRAN's), not in the
+package. The address and undefined-behavior sanitizers report nothing
+in the installation, the examples or the tests.
 
 ## Reverse dependencies
 
 All 14 reverse dependencies on CRAN (9 Imports, 4 Suggests, 1 Enhances)
 were checked with ECOSolveR 0.6.2 and with 0.7.0. All 14 are OK with
 both, with the same test counts. Details are in `revdep/README.md` of
-the source repository.
+the source repository. They were not checked again for 0.7.1, which
+changes only how the bundled library is built.

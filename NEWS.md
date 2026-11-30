@@ -1,3 +1,7 @@
+# ECOSolveR 0.7.1
+
+* The bundled ECOS no longer fails to build under parallel make.
+
 # ECOSolveR 0.7.0
 
 * The bundled ECOS is now 2.0.10, the version the Python interface
