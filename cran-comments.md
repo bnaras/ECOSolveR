@@ -26,8 +26,10 @@ log shows the AMD library built once.
   `-fsanitize=address,undefined,bounds-strict` (CRAN's gcc-ASAN/UBSAN
   configuration), GNU make 4.4.1, `MAKEFLAGS=-j48`
 
-The win-builder (R-devel) and Ubuntu aarch64 checks reported for 0.7.0
-were not repeated for this change to the makefile.
+The submitted tarball was also checked on win-builder (R-devel): OK.
+
+The Ubuntu aarch64 check reported for 0.7.0 was not repeated for this
+change to the makefile.
 
 ## R CMD check results
 
